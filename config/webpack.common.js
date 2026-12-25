@@ -9,6 +9,8 @@ const path = require('path')
 module.exports = {
   entry: {
     index: './src/javascripts/index.js',
+    specialfo: './src/javascripts/specialfo.js',
+    home: './src/javascripts/home.jsx',
     events: './src/javascripts/events.js',
     'game-dicecuel': './src/javascripts/game-diceduel.js',
     quiz: './src/javascripts/quiz.js'
@@ -56,7 +58,7 @@ module.exports = {
   },
   plugins: [new MiniCssExtractPlugin(), ...htmlPages],
   optimization: {
-    minimizer: [new CssMinimizerPlugin()]
+    minimizer: ['...', new CssMinimizerPlugin()]
   },
   resolve: {
     fallback: {
