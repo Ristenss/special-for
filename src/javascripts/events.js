@@ -2,7 +2,7 @@ const dataResponse = [
     {
         sort: 1,
         title: 'Городской маркет',
-        description: 'Локальные бренды, мастерские и уличная еда на одной площадке.',
+        description: 'Локальные бренды, мастерские и уличная еда на одной площадке.',
         link: 'event1.html',
         category: [
             {
@@ -18,7 +18,7 @@ const dataResponse = [
     {
         sort: 2,
         title: 'Вечер джаза',
-        description: 'Живой концерт с классикой джаза и авторскими композициями.',
+        description: 'Живой концерт с классикой джаза и авторскими композициями.',
         link: 'event2.html',
         category: [
             {
@@ -30,7 +30,7 @@ const dataResponse = [
     {
         sort: 3,
         title: 'Выставка плакатов',
-        description: 'Работы молодых дизайнеров и экскурсия по выставке.',
+        description: 'Работы молодых дизайнеров и экскурсия по выставке.',
         link: 'event3.html',
         category: [
             {
@@ -53,8 +53,8 @@ const dataResponse = [
     },
     {
         sort: 5,
-        title: 'Кино под открытым небом',
-        description: 'Вечерний показ фильма во дворе культурного центра.',
+        title: 'Кино под открытым небом',
+        description: 'Вечерний показ фильма во дворе культурного центра.',
         link: 'event2.html',
         category: [
             {
@@ -65,8 +65,8 @@ const dataResponse = [
     },
     {
         sort: 6,
-        title: 'Прогулка с гидом',
-        description: 'Маршрут по городу с историями о знакомых местах.',
+        title: 'Прогулка с гидом',
+        description: 'Маршрут по городу с историями о знакомых местах.',
         link: 'event3.html',
         category: [
             {
@@ -78,7 +78,7 @@ const dataResponse = [
     {
         sort: 7,
         title: 'Городской маркет',
-        description: 'Локальные бренды, мастерские и уличная еда на одной площадке.',
+        description: 'Локальные бренды, мастерские и уличная еда на одной площадке.',
         link: 'event1.html',
         category: [
             {
@@ -94,7 +94,7 @@ const dataResponse = [
     {
         sort: 7,
         title: 'Вечер джаза',
-        description: 'Живой концерт с классикой джаза и авторскими композициями.',
+        description: 'Живой концерт с классикой джаза и авторскими композициями.',
         link: 'event2.html',
         category: [
             {
@@ -106,7 +106,7 @@ const dataResponse = [
     {
         sort: 8,
         title: 'Выставка плакатов',
-        description: 'Работы молодых дизайнеров и экскурсия по выставке.',
+        description: 'Работы молодых дизайнеров и экскурсия по выставке.',
         link: 'event3.html',
         category: [
             {
@@ -129,8 +129,8 @@ const dataResponse = [
     },
     {
         sort: 10,
-        title: 'Кино под открытым небом',
-        description: 'Вечерний показ фильма во дворе культурного центра.',
+        title: 'Кино под открытым небом',
+        description: 'Вечерний показ фильма во дворе культурного центра.',
         link: 'event2.html',
         category: [
             {
@@ -141,8 +141,8 @@ const dataResponse = [
     },
     {
         sort: 11,
-        title: 'Прогулка с гидом',
-        description: 'Маршрут по городу с историями о знакомых местах.',
+        title: 'Прогулка с гидом',
+        description: 'Маршрут по городу с историями о знакомых местах.',
         link: 'event3.html',
         category: [
             {

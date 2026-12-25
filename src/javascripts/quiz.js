@@ -1,6 +1,6 @@
 const quiz = [
     {
-        text: 'Чувствуете ли вы такой же вайбик как у нее?',
+        text: 'Чувствуете ли вы такой же вайбик как у нее?',
         answers: [
             {
                 text: 'Да',
@@ -56,7 +56,7 @@ const quizDescription = [
     {
         from: 0,
         to: 3,
-        text: 'Вы не Маргарита'
+        text: 'Вы не Маргарита'
     },
     {
         from: 4,
@@ -82,7 +82,7 @@ function createQuestion() {
     answers.replaceChildren();
 
     question.textContent = quiz[questionIdex].text;
-    progress.textContent = `Вопрос ${(questionIdex + 1)} из ${quiz.length}`
+    progress.textContent = `Вопрос ${(questionIdex + 1)} из ${quiz.length}`
 
     quiz[questionIdex].answers.forEach((answer) => {
         const button = document.createElement('button')
@@ -116,7 +116,7 @@ function createQuestion() {
                     maxTotal += maxTotalStep
                 })
 
-                resultTitle.textContent = `Результат: ${total} из ${maxTotal}`
+                resultTitle.textContent = `Результат: ${total} из ${maxTotal}`
 
                 quizDescription.forEach((descriptionItem) => {
                     if(
