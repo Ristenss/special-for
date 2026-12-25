@@ -162,3 +162,20 @@ body.dices {
         transform: rotate(0deg) scale(1);
     }
 }
+@media (max-width: 1199px) {
+  body.dices { padding: 24px; }
+  .dices .container { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 16px; }
+  .dices .game,.dices .status { padding: 24px; }
+  .dices .game-title { font-size: clamp(28px,4vw,50px); }
+  .dices .dice { font-size: clamp(56px,8vw,100px); }
+  .dices .dice-card { padding: 16px; min-width: 0; }
+}
+@media (max-width: 767px) {
+  body.dices { padding: 16px; align-items: flex-start; }
+  .dices .container { grid-template-columns: minmax(0,1fr); }
+  .dices .game,.dices .status { padding: 16px; border-radius: 20px; }
+  .dices .dice-container { gap: 12px; }
+  .dices .dice-card { flex: 1; padding: 12px; }
+  .dices .game-description { margin: 12px 0 24px; }
+  .dices .result { padding: 16px; }
+}

@@ -224,3 +224,26 @@ body.events {
     border: 1px solid #888;
 
 }
+/* Список событий, фильтрация и карточки остаются рабочими на узких экранах. */
+@media (max-width: 1199px) {
+  body.events { min-width: 0; }
+  .events .container { width: min(calc(100% - 48px), 1080px); }
+  .events .header-inner { min-height: 72px; height: auto; gap: 16px; padding-block: 12px; }
+  .events .menu { flex-wrap: wrap; gap: 12px 24px; }
+  .events .cards { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+  .events .filter-container { flex-wrap: wrap; gap: 12px; }
+  .events .filters { flex-wrap: wrap; margin-bottom: 0; }
+  .events .sorting { margin-bottom: 12px; flex-wrap: wrap; }
+  .events .event-layout { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; }
+  .events .event-image { height: auto; aspect-ratio: 16/9; }
+}
+@media (max-width: 767px) {
+  .events .container { width: calc(100% - 32px); }
+  .events .header-inner { align-items: flex-start; flex-direction: column; }
+  .events main { padding: 24px 0 40px; }
+  .events h1 { font-size: 30px; line-height: 1.15; }
+  .events .cards, .events .event-layout { grid-template-columns: minmax(0,1fr); }
+  .events .card-content, .events .event-info { padding: 16px; }
+  .events .button, .events .filters .button { min-height: 44px; height: auto; padding: 8px 12px; }
+  .events .sort-select { max-width: 100%; min-height: 44px; }
+}

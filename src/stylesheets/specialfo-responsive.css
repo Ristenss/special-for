@@ -1,0 +1,138 @@
+/* Общие адаптивные правила сайта, исходная десктопная композиция сохранена. */
+.sf-menu-toggle, .sf-mobile-menu { display: none; }
+@media (max-width: 1199px) {
+  .specialfo {
+    --sf-header-height: 80px;
+    --sf-gutter: 24px;
+    --design-scale: 1;
+    font-family: 'TT Norms Pro Edu', Arial, sans-serif;
+  }
+  .specialfo .design-canvas {
+    width: 100%; height: auto; margin: 0; zoom: 1;
+  }
+  .specialfo .design-canvas > [data-node-id] {
+    width: 100%; height: auto;
+  }
+  .specialfo .site-header { height: var(--sf-header-height); }
+  /* A crop of the same approved gradient keeps the black wordmark and controls readable. */
+  .specialfo .site-header:not(.home-header),
+  .specialfo .home-header::before {
+    background-size: 100% 170%; background-position: top;
+  }
+  .specialfo .site-header-content {
+    position: relative; width: 100%; height: 100%; zoom: 1;
+    display: flex; padding: 12px var(--sf-gutter);
+    align-items: center; justify-content: space-between;
+  }
+  .specialfo .site-header-content > a { display: none; }
+  .specialfo .site-header-content > [data-node-id="2141:8585"] {
+    display: block; position: relative; inset: auto; flex: none;
+    width: 128px; height: auto; aspect-ratio: 207 / 78.952;
+  }
+  .sf-menu-toggle {
+    display: inline-flex; gap: 12px; align-items: center; justify-content: flex-end;
+    min-height: 44px; min-width: 44px; color: #000;
+    border: 0; background: transparent; padding: 8px 0 8px 12px;
+    font: 400 16px/1 'TT Norms Pro Edu', sans-serif;
+    cursor: pointer;
+  }
+  .sf-menu-icon { display: block; position: relative; width: 28px; height: 22px; }
+  .sf-menu-icon::before, .sf-menu-icon::after {
+    content: ''; position: absolute; inset: 5px 0 auto; height: 1px;
+    background: currentColor; transition: transform 240ms ease, top 240ms ease;
+  }
+  .sf-menu-icon::after { top: 16px; }
+  .sf-menu-toggle[aria-expanded="true"] .sf-menu-icon::before { top: 10px; transform: rotate(45deg); }
+  .sf-menu-toggle[aria-expanded="true"] .sf-menu-icon::after { top: 10px; transform: rotate(-45deg); }
+  .sf-mobile-menu {
+    position: absolute; z-index: 4; left: 0; right: 0; top: 100%;
+    padding: 16px var(--sf-gutter) 32px;
+    background: #e1e1e1; border-bottom: 1px solid #151515;
+    max-height: calc(100dvh - var(--sf-header-height)); overflow-y: auto;
+    font: 400 clamp(24px, 4vw, 36px)/1.15 'TT Norms Pro Edu', sans-serif;
+  }
+  .sf-mobile-menu.is-open { display: grid; }
+  .sf-mobile-menu a {
+    display: flex; align-items: center; min-height: 52px;
+    padding: 12px 0; border-top: 1px solid #82827e;
+  }
+  .sf-mobile-menu a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+  .sf-mobile-menu .sf-mobile-search {
+    margin-top: 16px; border: 0; background: #fff;
+    padding: 12px 16px; font-size: 18px;
+  }
+  .specialfo [id^="guide-"], .specialfo #upcoming, .specialfo #articles {
+    scroll-margin-top: calc(var(--sf-header-height) + 24px);
+  }
+  .specialfo .site-footer {
+    display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 32px 16px; position: relative; inset: auto;
+    width: 100%; height: auto; padding: 32px var(--sf-gutter) 100px;
+    isolation: isolate; background: var(--home-header-gradient);
+  }
+  .specialfo .site-footer::before { z-index: -1; width: 100%; }
+  .specialfo .site-footer > div { position: relative; inset: auto; }
+  .specialfo .site-footer [data-name^="Колонка подвала"] {
+    position: static; inset: auto; min-width: 0; white-space: normal;
+    gap: 8px;
+  }
+  .specialfo .site-footer [data-name^="Колонка подвала"] p {
+    margin: 0 0 12px; font-size: 14px; font-weight: 700; color: #000;
+  }
+  .specialfo .site-footer [data-name^="Колонка подвала"] a {
+    font-size: 15px; line-height: 1.25; padding: 4px 0; color: #000;
+  }
+  .specialfo .site-footer > [data-node-id="2141:8738"] {
+    width: 120px; height: 35px; align-self: end; grid-column: 1;
+  }
+  .specialfo .site-footer > [data-node-id="2141:8741"] {
+    grid-column: 2 / -1; justify-self: end; align-self: end;
+    width: min(100%, 288px); height: auto; aspect-ratio: 336 / 128.155;
+  }
+
+  /* Заглушка: прежняя полосатая графика, белые плашки и кнопка, без масштабирования страницы. */
+  .specialfo-placeholder .design-canvas { overflow: visible; }
+  .specialfo-placeholder [data-node-id="2189:12039"] {
+    isolation: isolate; display: grid; align-content: center;
+    grid-template-columns: minmax(100px, 1fr) minmax(0,2fr); gap: 24px;
+    min-height: 100svh; padding: 32px var(--sf-gutter);
+    background-color: #cedcfb; overflow: hidden;
+  }
+  .specialfo-placeholder [data-node-id="2189:12039"] > [style*="linear-gradient"] {
+    z-index: -1; inset: 0 auto 0 0; height: 100%; width: 20%;
+  }
+  .specialfo-placeholder [data-node-id="2189:12041"] { left: 20% !important; }
+  .specialfo-placeholder [data-node-id="2189:12042"] { left: 50% !important; }
+  .specialfo-placeholder [data-node-id="2189:12043"] { left: 80% !important; }
+  .specialfo-placeholder [data-node-id="2189:12044"] { left: 40% !important; width: 10% !important; }
+  .specialfo-placeholder [data-node-id="2189:12045"] { left: 70% !important; width: 10% !important; }
+  .specialfo-placeholder [data-node-id="2189:12046"] {
+    grid-row: 1 / span 3; align-self: center; justify-self: center;
+    position: relative; inset: auto; width: min(100%, 180px); height: auto; aspect-ratio: 360 / 1039;
+  }
+  .specialfo-placeholder :is([data-node-id="2189:12047"], [data-node-id="2189:12049"]) {
+    grid-column: 2; position: relative; inset: auto; transform: none; translate: none;
+    width: 100%; height: auto; padding: 0 20px 20px 0;
+  }
+  .specialfo-placeholder :is([data-node-id="2189:12048"], [data-node-id="2189:12050"]) {
+    width: 100%; height: auto; font-size: clamp(24px, 3.8vw, 36px); line-height: 1.12;
+  }
+  .specialfo-placeholder :is([data-node-id="2189:12048"], [data-node-id="2189:12050"]) p { line-height: 1.12; }
+  .specialfo-placeholder [data-node-id="2189:12052"] {
+    grid-column: 2; position: relative; inset: auto; width: 100%; min-height: 44px;
+  }
+  .specialfo-placeholder [data-node-id="2189:12054"] { font-size: 18px; white-space: normal; }
+}
+@media (max-width: 767px) {
+  .specialfo { --sf-header-height: 72px; --sf-gutter: 16px; }
+  .specialfo .site-header-content > [data-node-id="2141:8585"] { width: 112px; }
+  .specialfo .site-footer { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 12px; }
+  .specialfo .site-footer > [data-node-id="2141:8738"] { grid-column: 2; align-self: center; justify-self: end; }
+  .specialfo .site-footer > [data-node-id="2141:8741"] { grid-column: 1 / -1; width: min(70%, 240px); }
+  .specialfo-placeholder [data-node-id="2189:12039"] { grid-template-columns: minmax(0,1fr); align-content: start; gap: 24px; padding-block: 24px 32px; }
+  .specialfo-placeholder [data-node-id="2189:12046"] { grid-row: auto; width: 80px; justify-self: start; }
+  .specialfo-placeholder :is([data-node-id="2189:12047"], [data-node-id="2189:12049"], [data-node-id="2189:12052"]) { grid-column: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sf-menu-icon::before, .sf-menu-icon::after { transition: none; }
+}

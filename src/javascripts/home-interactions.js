@@ -37,6 +37,7 @@ const articles = [
   },
 ]
 
+const reflowedLayout = window.matchMedia('(max-width: 1199px)')
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
 function setupArticleCarousel(section) {
@@ -83,26 +84,38 @@ function setupArticleCarousel(section) {
       captions.forEach(element => element.getAnimations().forEach(animation => animation.cancel()))
 
       if (!reducedMotion.matches && photo.getAttribute('src') !== article.photo) {
-        const previous = document.createElement('div')
-        previous.className = 'article-outgoing'
-        previous.setAttribute('aria-hidden', 'true')
-        previous.append(...[media, ...captions].map(element => element.cloneNode(true)))
-        section.append(previous)
-        outgoing = previous
+        if (reflowedLayout.matches) {
+          const previous = photo.cloneNode(false)
+          previous.alt = ''
+          previous.setAttribute('aria-hidden', 'true')
+          previous.style.zIndex = '1'
+          media.append(previous)
+          outgoing = previous
+          previous.animate([{ opacity: 1 }, { opacity: 0 }], {
+            duration: 360, easing: 'ease-out', fill: 'forwards'
+          }).finished.then(() => previous.remove(), () => previous.remove())
+        } else {
+          const previous = document.createElement('div')
+          previous.className = 'article-outgoing'
+          previous.setAttribute('aria-hidden', 'true')
+          previous.append(...[media, ...captions].map(element => element.cloneNode(true)))
+          section.append(previous)
+          outgoing = previous
 
-        const [previousPhoto, ...previousCaptions] = previous.children
-        previousCaptions.forEach(element => element.animate(
-          [{ opacity: 1 }, { opacity: 0 }],
-          { duration: 230, easing: 'ease-in', fill: 'forwards' }
-        ))
-        previousPhoto.animate(
-          [{ opacity: 1 }, { opacity: 0 }],
-          { duration: 760, easing: 'ease-in-out', fill: 'forwards' }
-        ).finished.then(() => previous.remove())
-        captions.forEach(element => element.animate(
-          [{ opacity: 0 }, { opacity: 1 }],
-          { duration: 460, delay: 170, easing: 'ease-out', fill: 'backwards' }
-        ))
+          const [previousPhoto, ...previousCaptions] = previous.children
+          previousCaptions.forEach(element => element.animate(
+            [{ opacity: 1 }, { opacity: 0 }],
+            { duration: 230, easing: 'ease-in', fill: 'forwards' }
+          ))
+          previousPhoto.animate(
+            [{ opacity: 1 }, { opacity: 0 }],
+            { duration: 760, easing: 'ease-in-out', fill: 'forwards' }
+          ).finished.then(() => previous.remove())
+          captions.forEach(element => element.animate(
+            [{ opacity: 0 }, { opacity: 1 }],
+            { duration: 460, delay: 170, easing: 'ease-out', fill: 'backwards' }
+          ))
+        }
       }
 
       title.textContent = article.title
@@ -200,11 +213,11 @@ function setupEventPreviews(list) {
 
   list.querySelectorAll('.event-preview-row').forEach(row => {
     row.addEventListener('pointermove', event => {
-      if (event.pointerType !== 'touch') show(row, event.clientX, event.clientY)
+      if (!reflowedLayout.matches && event.pointerType !== 'touch') show(row, event.clientX, event.clientY)
     })
     row.addEventListener('pointerleave', hide)
     row.addEventListener('focus', () => {
-      if (!row.matches(':focus-visible')) return
+      if (reflowedLayout.matches || !row.matches(':focus-visible')) return
       const rect = row.getBoundingClientRect()
       show(row, rect.left + rect.width * 0.53, rect.top + rect.height / 2)
     })

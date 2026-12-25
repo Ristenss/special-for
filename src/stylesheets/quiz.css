@@ -58,3 +58,8 @@
     border-radius: 20px;
     padding: 30px;
 }
+@media (max-width: 767px) {
+  .quiz { width: calc(100% - 32px); margin: 40px auto; }
+  .quiz .quiz-container, .quiz .quiz-result { padding: 20px; }
+  .quiz .quiz-answer { font-size: 17px; min-height: 44px; }
+}
