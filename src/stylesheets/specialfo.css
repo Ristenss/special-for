@@ -324,6 +324,11 @@
   line-height: 1.32;
 }
 
+/* Keep the editorial CTA below the longest three-line article description. */
+@media (min-width: 1200px) {
+  .specialfo-home [data-node-id="2141:8713"] { top: 399px; }
+}
+
 [data-carousel-prev],
 [data-carousel-next] {
   border: 0;
