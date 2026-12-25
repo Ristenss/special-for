@@ -316,6 +316,7 @@
 }
 
 .article-description {
+  text-wrap: pretty;
   left: 848px;
   top: 299px;
   width: 388px;
